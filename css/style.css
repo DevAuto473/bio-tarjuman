@@ -1,0 +1,413 @@
+/* ==========================================================
+   Bio-Tarjuman
+   Desktop: every section is a 880×495 "stage" (the slide size)
+   scaled to fit the screen with the --u unit.
+   Phone (≤ 700px): sections stack as a normal column.
+   ========================================================== */
+
+@font-face {
+  font-family: "Thmanyah Serif Display";
+  src: url("../assets/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Serif Web";
+  src: url("../assets/fonts/DejaVuSerif-Latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey:  #545454;   /* gear, menu, contact bar */
+  --red:   #960000;   /* ribbon */
+  --link:  #694fb8;   /* "yazid" */
+  --outline: #c8c8c8; /* outline around the big titles */
+  --u: min(100vw / 880, 100vh / 495);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); }
+html, body {
+  margin: 0;
+  color: var(--white);
+  font-family: "Thmanyah Serif Display", serif;
+  font-weight: 900;
+}
+button { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: block; color: inherit; font: inherit; }
+button img, a img { display: block; width: 100%; height: 100%; }
+a { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ---------------- Sections & stage ---------------- */
+.section {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* one background for the whole site: it stays still while the sections
+   scroll over it, so there is no line between sections */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #000 url("../assets/images/bg.jpg") center / cover no-repeat;
+}
+/* the first section has its own picture that melts into the shared one */
+.hero-bg { position: relative; isolation: isolate; }
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/bg-hero.jpg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.stage {
+  position: relative;
+  width: calc(var(--u) * 880);
+  height: calc(var(--u) * 495);
+  text-align: center;
+}
+.stage > * { position: absolute; margin: 0; }
+
+/* black titles with a grey outline */
+.title-o {
+  color: var(--black);
+  white-space: nowrap;
+  line-height: 1;
+  font-weight: 900;
+  inset-inline: 0;
+  --o: calc(var(--u) * 2);
+  --d: calc(var(--u) * 1.5);
+  text-shadow:
+    var(--o) 0 var(--outline), calc(var(--o) * -1) 0 var(--outline),
+    0 var(--o) var(--outline), 0 calc(var(--o) * -1) var(--outline),
+    var(--d) var(--d) var(--outline), calc(var(--d) * -1) var(--d) var(--outline),
+    var(--d) calc(var(--d) * -1) var(--outline), calc(var(--d) * -1) calc(var(--d) * -1) var(--outline);
+}
+.hero-title {
+  font-family: "DejaVu Serif Web", "DejaVu Serif", serif;
+  font-weight: 400;
+  font-size: calc(var(--u) * 106);
+  top: calc(var(--u) * 192);
+}
+.sec-title {
+  font-size: calc(var(--u) * 54);       /* long titles get shrunk by js/animations.js */
+  top: calc(var(--u) * 30);
+  margin-inline: auto !important;
+  width: fit-content;
+}
+
+/* "made by yazid" */
+.made {
+  inset-inline-start: calc(var(--u) * 311.5);
+  top: calc(var(--u) * 339);
+  width: calc(var(--u) * 257);
+  height: calc(var(--u) * 54);
+  background: #000;
+  border-radius: calc(var(--u) * 10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 7);
+  font-size: calc(var(--u) * 26);
+}
+.me {
+  display: inline;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: calc(var(--u) * 3);
+}
+
+/* translucent text boxes */
+.panel {
+  background: rgba(0, 0, 0, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.txt {
+  margin: 0;
+  font-size: calc(var(--u) * 25);
+  line-height: calc(var(--u) * 35);
+}
+.panel-what { inset-inline-start: calc(var(--u) * 48); top: calc(var(--u) * 157); width: calc(var(--u) * 530); height: calc(var(--u) * 289); }
+.txt-what   { font-size: calc(var(--u) * 26.2); line-height: calc(var(--u) * 36.8); white-space: nowrap; }
+.panel-how  { inset-inline-start: calc(var(--u) * 26); top: calc(var(--u) * 133); width: calc(var(--u) * 527); height: calc(var(--u) * 335); }
+.txt-how    { font-size: calc(var(--u) * 23.9); line-height: calc(var(--u) * 33.4); white-space: nowrap; }
+.panel-center { inset-inline: calc(var(--u) * 150); top: calc(var(--u) * 150); height: calc(var(--u) * 260); padding: 0 calc(var(--u) * 40); }
+.panel-side   { inset-inline-start: calc(var(--u) * 40); top: calc(var(--u) * 140); width: calc(var(--u) * 520); height: calc(var(--u) * 300); padding: 0 calc(var(--u) * 34); }
+.panel-side .txt { font-size: calc(var(--u) * 24); line-height: calc(var(--u) * 34); }
+
+/* pictures */
+.pic { object-fit: contain; }
+.pic-flag   { inset-inline-start: calc(var(--u) * 618); top: calc(var(--u) * 217); width: calc(var(--u) * 256); height: calc(var(--u) * 172); }
+.pic-brain  { inset-inline-start: calc(var(--u) * 571); top: calc(var(--u) * 199); width: calc(var(--u) * 309); height: calc(var(--u) * 207); }
+.pic-neuron { inset-inline-start: calc(var(--u) * 585); top: calc(var(--u) * 185); width: calc(var(--u) * 270); height: calc(var(--u) * 211); }
+.pic-square { inset-inline-start: calc(var(--u) * 600); top: calc(var(--u) * 170); width: calc(var(--u) * 240); height: calc(var(--u) * 240); }
+.pic-dopa   { inset-inline-start: calc(var(--u) * 595); top: calc(var(--u) * 181); width: calc(var(--u) * 250); height: calc(var(--u) * 218); }
+
+/* "What makes it different" cards */
+.cards {
+  inset-inline: calc(var(--u) * 70);
+  top: calc(var(--u) * 135);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 18);
+}
+.card {
+  background: rgba(0, 0, 0, .5);
+  padding: calc(var(--u) * 26) calc(var(--u) * 22);
+  min-height: calc(var(--u) * 118);
+}
+.card h3 { margin: 0 0 calc(var(--u) * 8); font-size: calc(var(--u) * 29); font-weight: 900; }
+.card p  { margin: 0; font-size: calc(var(--u) * 22); line-height: 1.35; }
+
+/* contact bar */
+.contact-title { top: calc(var(--u) * 170); }
+.contact {
+  inset-inline-start: calc(var(--u) * 253.5);
+  top: calc(var(--u) * 262);
+  width: calc(var(--u) * 373);
+  height: calc(var(--u) * 49);
+  background: var(--grey);
+  border-radius: calc(var(--u) * 24.5);
+}
+.contact a { position: absolute; top: calc(var(--u) * 2); height: calc(var(--u) * 45); }
+.c-mail     { inset-inline-start: calc(var(--u) * 19);  width: calc(var(--u) * 47); }
+.c-github   { inset-inline-start: calc(var(--u) * 70);  width: calc(var(--u) * 33); }
+.c-linkedin { inset-inline-start: calc(var(--u) * 117); width: calc(var(--u) * 120); }
+.c-whatsapp { inset-inline-start: calc(var(--u) * 255); width: calc(var(--u) * 40); }
+.c-phone    { inset-inline-start: calc(var(--u) * 308); width: calc(var(--u) * 46); }
+
+/* ---------------- Fixed UI ---------------- */
+.menu { position: fixed; top: 0; left: 0; z-index: 10; }
+.menu-gear {
+  position: fixed;
+  inset-inline-start: calc(50% - var(--u) * 411);
+  top: calc(var(--u) * 24);
+  width: calc(var(--u) * 50);
+  height: calc(var(--u) * 50);
+  will-change: transform;
+}
+.menu-pill {
+  position: fixed;
+  inset-inline-start: calc(50% - var(--u) * 413);
+  top: calc(var(--u) * 25);
+  width: calc(var(--u) * 50);
+  height: calc(var(--u) * 143);
+  background: var(--grey);
+  border-radius: calc(var(--u) * 25);
+  overflow: hidden;
+  --pill-h: calc(var(--u) * 143);
+  --pill-from: calc(var(--u) * 50);
+}
+.menu-item { position: absolute; left: calc(var(--u) * 3); width: calc(var(--u) * 44); }
+.menu-item:nth-child(1) { top: calc(var(--u) * 5);  height: calc(var(--u) * 40); }
+.menu-item:nth-child(2) { top: calc(var(--u) * 51); height: calc(var(--u) * 40); }
+.menu-item:nth-child(3) { top: calc(var(--u) * 98); height: calc(var(--u) * 37); }
+
+.ribbon {
+  position: fixed;
+  z-index: 10;
+  inset-inline-end: 20px;
+  top: 0;
+  width: calc(var(--u) * 103);
+  height: calc(var(--u) * 139);
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80.5%, 0 100%);
+  --rb-pull: 1.18;
+  transform-origin: 50% 0;
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+/* ---------------- Animations (driven by js/animations.js) ---------------- */
+@media (hover: hover) {
+  .ribbon:hover { transform: scaleY(var(--rb-pull)); }
+}
+.ribbon.is-pulled { transition: none; animation: ribbonPull .9s cubic-bezier(.3, .7, .4, 1); }
+@keyframes ribbonPull {
+  0%   { transform: scaleY(var(--rb-start, 1)); }
+  30%  { transform: scaleY(1.5); }
+  50%  { transform: scaleY(.8); }
+  65%  { transform: scaleY(1.12); }
+  80%  { transform: scaleY(.95); }
+  100% { transform: scaleY(1); }
+}
+.menu-gear.spin-out { animation: gearOut .3s forwards; }
+.menu-gear.spin-in  { animation: gearIn .45s forwards; }
+@keyframes gearOut { to { transform: rotate(180deg); opacity: 0; } }
+@keyframes gearIn {
+  0%   { transform: rotate(180deg) scale(.6); opacity: 0; }
+  70%  { transform: rotate(-10deg) scale(1.1); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+.menu-pill.grow   { animation: pillGrow .5s cubic-bezier(.3, .7, .4, 1) forwards; }
+.menu-pill.shrink { animation: pillShrink .45s cubic-bezier(.6, 0, .4, 1) forwards; }
+@keyframes pillGrow {
+  0%   { height: var(--pill-from); }
+  60%  { height: calc(var(--pill-h) * 1.093); }
+  80%  { height: calc(var(--pill-h) * .96); }
+  100% { height: var(--pill-h); }
+}
+@keyframes pillShrink {
+  0%   { height: var(--pill-h); }
+  25%  { height: calc(var(--pill-h) * 1.067); }
+  100% { height: var(--pill-from); }
+}
+
+/* ---------------- Yazid's photo ---------------- */
+.photo-follow, .photo-box, .photo-canvas, .photo-shot {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+.photo-follow {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 30;
+  width: 130px;
+  height: 130px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--link);
+  background: #000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.photo-follow.is-on { opacity: 1; }
+.photo-canvas { display: block; width: 100%; height: 100%; }
+.photo-box {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, .85);
+  display: grid;
+  place-items: center;
+  cursor: zoom-out;
+}
+.photo-frame {
+  position: relative;
+  width: min(72vh, 86vw);
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid var(--link);
+  animation: photoPop .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+@keyframes photoPop { from { transform: scale(.6); opacity: 0; } }
+.photo-shot {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  background: #000;
+  color: #fff;
+  font-size: 18px;
+}
+.photo-frame .photo-shot { font-size: clamp(22px, 4vw, 40px); }
+.is-shot .photo-shot { display: flex; }
+.is-shot .photo-canvas { visibility: hidden; }
+
+/* ==========================================================
+   Arabic (html[lang="ar"][dir="rtl"])
+   ========================================================== */
+:lang(ar) .txt { white-space: normal; }
+:lang(ar) .panel-what, :lang(ar) .panel-how { padding: 0 calc(var(--u) * 34); }
+
+/* ==========================================================
+   Phone
+   ========================================================== */
+@media (max-width: 700px) {
+  .section {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    padding: 110px 22px;
+  }
+  .stage {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .stage > * { position: static; }
+  .lb { display: none; }
+
+  .title-o { --o: 2px; --d: 1.5px; white-space: normal; }
+  .hero-title { font-size: min(54px, 13vw); white-space: nowrap; }
+  .sec-title { font-size: 36px !important; line-height: 1.15; margin-bottom: 22px !important; width: auto; }
+  .made { width: auto; height: auto; padding: 10px 18px; border-radius: 10px; font-size: 22px; gap: 7px; margin-top: 22px !important; }
+  .me { text-underline-offset: 3px; }
+
+  .panel { width: 100% !important; height: auto !important; padding: 24px 20px !important; }
+  .txt, .txt-what, .txt-how, .panel-side .txt { font-size: 18px; line-height: 27px; white-space: normal; }
+  .pic { width: min(260px, 80%) !important; height: auto !important; margin-top: 22px !important; }
+
+  .cards { width: 100%; grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 18px; min-height: 0; }
+  .card h3 { font-size: 24px; margin-bottom: 6px; }
+  .card p  { font-size: 17px; }
+
+  .contact { position: relative; inset-inline-start: auto; top: auto; width: 336px; height: 44px; border-radius: 22px; flex: none; }
+  .contact a { top: 2px; height: 40.5px; }
+  .c-mail     { inset-inline-start: 17px;    width: 42.3px; }
+  .c-github   { inset-inline-start: 63px;    width: 29.7px; }
+  .c-linkedin { inset-inline-start: 105.5px; width: 108px; }
+  .c-whatsapp { inset-inline-start: 230px;   width: 36px; }
+  .c-phone    { inset-inline-start: 278px;   width: 41.4px; }
+
+  .menu-gear { inset-inline-start: 18px; top: 18px; width: 42px; height: 42px; }
+  .menu-pill { inset-inline-start: 17px; top: 19px; width: 42px; height: 120px; border-radius: 21px; --pill-h: 120px; --pill-from: 42px; }
+  .menu-item { left: 2.5px; width: 37px; }
+  .menu-item:nth-child(1) { top: 4px;  height: 33.6px; }
+  .menu-item:nth-child(2) { top: 43px; height: 33.6px; }
+  .menu-item:nth-child(3) { top: 82px; height: 31px; }
+  .ribbon { inset-inline-end: 20px; width: 62px; height: 84px; }
+
+  .photo-follow { display: none; }
+}
+
+/* light pulses on the neuron branches (js/pulses.js):
+   above the shared background, under everything else
+   (the first section's own picture covers them) */
+.pulses {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* neural arrow pointing at "yazid" (drawn by js/nerve.js, mirrors in Arabic) */
+.nerve {
+  inset-inline-start: calc(var(--u) * 556);
+  top: calc(var(--u) * 330);
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 165);
+  pointer-events: none;
+}
+@media (max-width: 700px) { .nerve { display: none; } }
+
+/* tighter gaps between sections on phones (the first section stays full screen) */
+@media (max-width: 700px) {
+  .section { min-height: 0; padding: 48px 22px; }
+  .section.hero-bg { min-height: 100vh; min-height: 100svh; padding: 110px 22px; }
+  .section#contact { padding-bottom: 90px; }
+}

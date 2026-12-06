@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bio-Tarjuman</title>
+  <meta name="description" content="Bio-Tarjuman: a Saudi Sign Language translator built on a brain-inspired system. Made by Yazid.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Fixed UI ===== -->
+  <div class="menu" id="menu">
+    <button class="menu-gear" id="menuOpen" aria-label="Open menu" aria-expanded="false">
+      <img src="assets/icons/icon-gear.svg" alt="">
+    </button>
+    <div class="menu-pill" id="menuPill" hidden>
+      <button class="menu-item" id="menuClose" aria-label="Close menu"><img src="assets/icons/icon-close.svg" alt=""></button>
+      <button class="menu-item" id="langToggle" aria-label="Language"><img src="assets/icons/icon-globe.svg" alt=""></button>
+      <button class="menu-item" id="menuContact" aria-label="Contact"><img src="assets/icons/icon-handshake.svg" alt=""></button>
+    </div>
+  </div>
+  <button class="ribbon" id="toTop" aria-label="Back to top"></button>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="section hero-bg" id="home">
+      <div class="stage">
+        <h1 class="title-o hero-title">Bio-Tarjuman</h1>
+        <div class="made"><span data-i18n="madeBy">made by</span> <button class="me" id="me" data-i18n="me">yazid</button></div>
+        <canvas class="nerve" id="nerve" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <!-- 2. What is it -->
+    <section class="section" id="what">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="whatTitle">What is it ?</h2>
+        <div class="panel panel-what"><p class="txt txt-what" data-i18n="whatBody">A Saudi sign language<br class="lb"> translation system that<br class="lb"> operates locally without an<br class="lb"> internet connection, based on<br class="lb"> biological algorithms</p></div>
+        <img class="pic pic-flag" src="assets/images/flag.png" alt="Saudi flag">
+      </div>
+    </section>
+
+    <!-- 3. How is it work -->
+    <section class="section" id="how">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="howTitle">How is it work ?</h2>
+        <div class="panel panel-how"><p class="txt txt-how" data-i18n="howBody">A two-way system that translates,<br class="lb"> understands, and speaks sign language. It<br class="lb"> is capable of thinking using a brain similar<br class="lb"> to that of a human, and employs algorithms<br class="lb"> that mimic biological processes and the<br class="lb"> functioning of living organisms; thus, it<br class="lb"> operates exactly as nature does, but within<br class="lb"> its own system.</p></div>
+        <img class="pic pic-brain" src="assets/images/brain.png" alt="Colourful human brain">
+      </div>
+    </section>
+
+    <!-- 4. Why -->
+    <section class="section" id="why">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="whyTitle">Why ?</h2>
+        <div class="panel panel-center"><p class="txt" data-i18n="whyBody">For millions of deaf people, every conversation depends on someone else understanding their hands. Bio-Tarjuman gives sign language a voice of its own: it watches, understands, and speaks, so a deaf person is heard anywhere, by anyone, without waiting for an interpreter.</p></div>
+      </div>
+    </section>
+
+    <!-- 5. Living parts -->
+    <section class="section" id="living">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="livingTitle">A brain made of living parts</h2>
+        <div class="panel panel-side"><p class="txt" data-i18n="livingBody">Bio-Tarjuman doesn't run on one giant network. Like the human brain, it is divided into regions, and each region is its own liquid neural network: a web of neurons whose connections keep flowing and reshaping in real time, just like living tissue.</p></div>
+        <img class="pic pic-side pic-neuron" src="assets/images/neuron.jpg" alt="Glowing neuron">
+      </div>
+    </section>
+
+    <!-- 6. Octopus -->
+    <section class="section" id="octopus">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="octoTitle">Arms like an octopus</h2>
+        <div class="panel panel-side"><p class="txt" data-i18n="octoBody">An octopus thinks with its arms: most of its neurons live outside its brain. Bio-Tarjuman borrows that idea. Octopus-inspired arms carry signals between the brain regions, so every part shares what it sees and the whole system thinks as one.</p></div>
+        <img class="pic pic-side pic-square" src="assets/images/octopus.jpg" alt="Glowing octopus">
+      </div>
+    </section>
+
+    <!-- 7. Dopamine -->
+    <section class="section" id="dopamine">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="dopaTitle">Driven by dopamine</h2>
+        <div class="panel panel-side"><p class="txt" data-i18n="dopaBody">In our brains, dopamine is the spark that says “that was right, do it again.” Bio-Tarjuman has its own dopamine signal: every time it reads a sign correctly, it is rewarded, and the pathways that got it right grow stronger.</p></div>
+        <img class="pic pic-side pic-dopa" src="assets/images/dopamine.png" alt="Dopamine molecule">
+      </div>
+    </section>
+
+    <!-- 8. Sleep -->
+    <section class="section" id="sleep">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="sleepTitle">It learns while it sleeps</h2>
+        <div class="panel panel-side"><p class="txt" data-i18n="sleepBody">Your brain replays the day while you sleep and turns it into lasting memory. Bio-Tarjuman does the same: in its sleep phase it revisits what it saw, strengthens what matters, and wakes up smarter than before.</p></div>
+        <img class="pic pic-side pic-square" src="assets/images/sleep.jpg" alt="Sleeping character">
+      </div>
+    </section>
+
+    <!-- 9. Real hands -->
+    <section class="section" id="hands">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="handsTitle">Trained on real hands</h2>
+        <div class="panel panel-center"><p class="txt" data-i18n="handsBody">Its eyes learned from Isharah, a dataset of real Saudi signers, so it understands signs the way real hands perform them, not the way a textbook draws them.</p></div>
+      </div>
+    </section>
+
+    <!-- 10. Different -->
+    <section class="section" id="different">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="diffTitle">What makes it different ?</h2>
+        <div class="cards">
+          <div class="card"><h3 data-i18n="c1t">Offline</h3><p data-i18n="c1p">Everything runs on the device, no internet needed.</p></div>
+          <div class="card"><h3 data-i18n="c2t">Saudi Sign Language</h3><p data-i18n="c2p">Real words, not just letters.</p></div>
+          <div class="card"><h3 data-i18n="c3t">Two-way</h3><p data-i18n="c3p">From signs to speech, and back.</p></div>
+          <div class="card"><h3 data-i18n="c4t">Built from biology</h3><p data-i18n="c4p">A brain taken from nature, not just code.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Next -->
+    <section class="section" id="next">
+      <div class="stage">
+        <h2 class="title-o sec-title" data-i18n="nextTitle">What's next ?</h2>
+        <div class="panel panel-center"><p class="txt" data-i18n="nextBody">Today, Bio-Tarjuman lives on a laptop with a camera. Tomorrow, it gets a body: a small robot a deaf person can carry everywhere, a translator that is always awake, always watching, always learning.</p></div>
+      </div>
+    </section>
+
+    <!-- 12. Contact -->
+    <section class="section" id="contact">
+      <div class="stage">
+        <h2 class="title-o sec-title contact-title" data-i18n="contactTitle">Where do u find me</h2>
+        <!-- TODO: LinkedIn link (add href="..." to c-linkedin) -->
+        <nav class="contact" aria-label="Contact links">
+          <a class="c-mail"     aria-label="Email" href="mailto:yazidxacone@gmail.com"><img src="assets/icons/icon-mail.svg" alt=""></a>
+          <a class="c-github"   aria-label="GitHub" href="https://github.com/devauto473" target="_blank" rel="noopener"><img src="assets/icons/icon-github.svg" alt=""></a>
+          <a class="c-linkedin" aria-label="LinkedIn"><img src="assets/icons/icon-linkedin.svg" alt=""></a>
+          <a class="c-whatsapp" aria-label="WhatsApp" href="https://wa.me/966542763211" target="_blank" rel="noopener"><img src="assets/icons/icon-whatsapp.svg" alt=""></a>
+          <a class="c-phone"    aria-label="Phone" href="tel:+966542763211"><img src="assets/icons/icon-phone.svg" alt=""></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo of Yazid: small one follows the mouse, big one opens on click -->
+  <div class="photo-follow" id="photoFollow" aria-hidden="true">
+    <canvas class="photo-canvas"></canvas>
+    <div class="photo-shot">ليه تبي تصورني؟</div>
+  </div>
+  <div class="photo-box" id="photoBox" hidden>
+    <div class="photo-frame">
+      <canvas class="photo-canvas"></canvas>
+      <div class="photo-shot">ليه تبي تصورني؟</div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/paths-bg.js"></script>
+  <script src="js/pulses.js"></script>
+  <script src="js/nerve.js"></script>
+</body>
+</html>
